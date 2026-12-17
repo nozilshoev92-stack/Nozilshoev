@@ -77,28 +77,35 @@
         }
 
         /* Намоиши Dropdown */
-        .dropdown:hover .dropdown-menu {
-            display: block;
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .dropdown-menu:not([hidden]) { display:block; opacity:1; transform:none; }
+        [hidden] { display:none !important; }
+        [id$="-section"], #about { scroll-margin-top: 6rem; }
+        .photo-card { position:relative; isolation:isolate; display:grid; align-content:end; aspect-ratio:3/4; width:100%; overflow:hidden; padding:1rem; text-align:left; background:#0d1628; border:1px solid #293142; color:#ffc222; }
+        .photo-card:not(:disabled) { cursor:pointer; }
+        .photo-card:not(:disabled):hover, .photo-card:focus-visible { border-color:#c49a45; }
+        .photo-card:disabled { cursor:default; }
+        .photo-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-1; }
+        .photo-card:not(:disabled)::after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 45%,rgba(0,0,0,.9)); z-index:-1; }
+        #photo-viewer { width:min(92vw,940px); max-height:90vh; overflow:auto; margin:auto; padding:1rem; color:white; background:#0b111e; border:1px solid #c49a45; }
+        #photo-viewer::backdrop { background:rgba(0,0,0,.83); }
+        #photo-viewer img { display:block; margin:0 auto; max-width:100%; max-height:72vh; object-fit:contain; }
     </style>
 </head>
 <body class="antialiased scroll-smooth">
 
     <header class="bg-[#080d17] border-b border-gray-900 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-20 flex items-center justify-between gap-2">
             <div class="flex flex-col">
-                <span class="text-xl font-bold tracking-wider text-gold font-brand uppercase data-lang" data-tg="Бароти Абдураҳмон" data-ru="Бароти Абдурахмон">Бароти Абдураҳмон</span>
+                <span class="text-xs sm:text-xl font-bold tracking-wider text-gold font-brand uppercase data-lang" data-tg="Бароти Абдураҳмон" data-ru="Бароти Абдурахмон">Бароти Абдураҳмон</span>
                 <span class="text-[9px] uppercase tracking-widest text-gray-400 -mt-1 data-lang" data-tg="Нависандаи маҳбуби тоҷик" data-ru="Известный таджикский писатель">Нависандаи маҳбуби тоҷик</span>
             </div>
             
-            <div class="flex items-center space-x-8 space-x-reverse">
-                <nav class="hidden md:flex space-x-8 space-x-reverse text-xs font-semibold tracking-widest uppercase text-gray-300 items-center">
+            <div class="flex shrink-0 items-center gap-2 sm:gap-8">
+                <nav class="flex gap-2 sm:gap-8 text-xs font-semibold tracking-widest uppercase text-gray-300 items-center">
                     
                     <!-- МЕНЮИ НАВИ АФТИРАНДА (DROPDOWN MENU) -->
                     <div class="relative dropdown group py-2">
-                        <button class="flex items-center space-x-1 hover:text-gold smooth-move tracking-widest uppercase focus:outline-none font-bold">
+                        <button type="button" id="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" class="flex items-center space-x-1 hover:text-gold smooth-move tracking-widest uppercase font-bold py-2">
                             <span class="data-lang" data-tg="МЕНЮ" data-ru="МЕНЮ">МЕНЮ</span>
                             <svg class="w-4 h-4 text-gold transform group-hover:rotate-180 smooth-move" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
@@ -106,7 +113,7 @@
                         </button>
                         
                         <!-- Рӯйхати бахшҳои меню -->
-                        <div class="dropdown-menu absolute right-0 mt-2 w-52 bg-[#0d1628] border border-gray-800 rounded-sm shadow-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 z-50">
+                        <div id="site-menu" hidden class="dropdown-menu absolute right-0 mt-2 w-52 bg-[#0d1628] border border-gray-800 rounded-sm shadow-xl hidden opacity-0 transform -translate-y-2 transition-all duration-300 z-50">
                             <div class="py-1">
                                 <a href="#biography-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50">
                                     <span class="data-lang" data-tg="Зиндагинома" data-ru="Биография">Зиндагинома</span>
@@ -117,18 +124,21 @@
                                 <a href="#poetry-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50">
                                     <span class="data-lang" data-tg="Ашъор" data-ru="Поэзия">Ашъор</span>
                                 </a>
+                                <a href="#news-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50 "><span class="data-lang " data-tg="Хабарҳо ва чорабиниҳо" data-ru="Новости и события">Хабарҳо ва чорабиниҳо</span></a>
+                                <a href="#press-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50 "><span class="data-lang " data-tg="Матбуот ва мусоҳибаҳо" data-ru="Пресса и интервью">Матбуот ва мусоҳибаҳо</span></a>
                                 <a href="#photos-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50">
                                     <span class="data-lang" data-tg="Аксҳо" data-ru="Фотогалерея">Аксҳо</span>
                                 </a>
                                 <a href="#videos-section" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move">
                                     <span class="data-lang" data-tg="Наворҳо" data-ru="Видео">Наворҳо</span>
                                 </a>
+                                <a href="#about" class="block px-4 py-3 text-gray-300 hover:bg-[#15223c] hover:text-gold smooth-move border-b border-gray-800/50 md:hidden"><span class="data-lang " data-tg="Тамос" data-ru="Контакты">Тамос</span></a>
                             </div>
                         </div>
                     </div>
 
                     <!-- Пайванди мустақим ба тамос дар меню -->
-                    <a href="#about" class="smooth-move hover:text-gold relative py-2 group ml-4">
+                    <a href="#about" class="hidden md:block smooth-move hover:text-gold relative py-2 group ml-4">
                         <span class="data-lang" data-tg="ТАМОС" data-ru="КОНТАКТЫ">ТАМОС</span>
                         <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-gold smooth-move group-hover:w-full"></span>
                     </a>
@@ -157,7 +167,8 @@
             <!-- Портрети нависанда дар тарафи чап (Зебо меистад ва тасмаро мепӯшонад) -->
             <div class="col-span-12 md:col-span-5 flex justify-center md:justify-start -mt-8 md:-mt-24 md:-mb-24">
                 <div class="relative w-[210px] h-[290px] md:w-[310px] md:h-[420px] overflow-hidden smooth-move hover:scale-[1.03]">
-                    <img src="barotali_1.jpg" alt="Бароти Абдураҳмон" class="w-full h-full object-cover object-top scale-105">
+                    <span class="absolute inset-0 grid place-items-center px-6 text-center text-sm text-gray-400 bg-[#0d1628] border border-gray-800 data-lang" data-tg="Портрет ҳанӯз илова нашудааст" data-ru="Портрет пока не добавлен">Портрет ҳанӯз илова нашудааст</span>
+                    <img hidden alt="Бароти Абдураҳмон" data-optional-image='["photos/portrait.jpg","barotali_1.jpg","БАРОТАЛИ АБДУРАХМОН 1.jpg"]' class="relative w-full h-full object-cover object-top scale-105">
                 </div>
             </div>
 
@@ -192,8 +203,9 @@
 
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
                 <div class="md:col-span-5 flex justify-center md:justify-end">
-                    <div class="w-64 aspect-[2/3] bg-neutral-300 border border-neutral-400 book-deep-shadow overflow-hidden rounded-sm smooth-move hover:scale-105 hover:rotate-1 cursor-pointer">
-                        <img src="БАРОТАЛИАБДУРАХМОН1" alt="Исмоили Сомонӣ" class="w-full h-full object-cover">
+                    <div class="relative w-64 aspect-[2/3] bg-neutral-300 border border-neutral-400 book-deep-shadow overflow-hidden rounded-sm smooth-move hover:scale-105 hover:rotate-1">
+                        <span class="absolute inset-0 grid place-items-center px-6 text-center text-sm text-slate-700 data-lang" data-tg="Муқова ҳанӯз илова нашудааст" data-ru="Обложка пока не добавлена">Муқова ҳанӯз илова нашудааст</span>
+                        <img hidden alt="Исмоили Сомонӣ" data-optional-image='["photos/book-cover.jpg","БАРОТАЛИАБДУРАХМОН1"]' class="relative w-full h-full object-cover">
                     </div>
                 </div>
 
@@ -346,39 +358,43 @@
                 </div>
             </div>
 
-            <!-- БАХШИ АКСҲО (PHOTOS SECTION) -->
-            <div id="photos-section" class="space-y-8 pt-12 border-t border-gray-900/60">
-                <div class="text-center">
-                    <h3 class="text-sm md:text-base tracking-widest text-gray-300 uppercase data-lang" data-tg="Аксҳо" data-ru="Фотогалерея">Аксҳо</h3>
-                    <p class="text-xs text-gray-500 mt-1 data-lang" data-tg="Лаҳзаҳои таърихӣ ва рӯзгори нависанда" data-ru="Исторические моменты и жизнь писателя">Лаҳзаҳои таърихӣ ва рӯзгори нависанда</p>
+            <section id="news-section" class="space-y-5 pt-12 border-t border-gray-900/60">
+                <h3 class="text-center text-sm md:text-base tracking-widest text-gray-300 uppercase"><span class="data-lang " data-tg="Хабарҳо ва чорабиниҳо" data-ru="Новости и события">Хабарҳо ва чорабиниҳо</span></h3>
+                <div class="bg-[#0d1628]/60 border border-gray-800/80 rounded-sm px-6 py-6 max-w-3xl mx-auto">
+                    <p class="text-sm text-gray-300"><span class="data-lang " data-tg="Муаррифии китобҳо, вохӯриҳо бо хонандагон ва чорабиниҳои адабӣ." data-ru="Презентации книг, встречи с читателями и литературные события.">Муаррифии китобҳо, вохӯриҳо бо хонандагон ва чорабиниҳои адабӣ.</span></p>
+                    <p class="text-sm mt-2 text-gray-400"><span class="data-lang " data-tg="Хабарҳо ҳанӯз нашр нашудаанд." data-ru="Новостей пока нет.">Хабарҳо ҳанӯз нашр нашудаанд.</span></p>
                 </div>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                    <!-- Акси Асосии Фиристодашуда -->
-                    <div class="relative overflow-hidden rounded-sm border border-gray-800/80 bg-gray-800/10 group aspect-[3/4] shadow-lg smooth-move hover:scale-[1.03] hover:border-gold cursor-pointer">
-                        <img src="БАРОТАЛИ АБДУРАХМОН 1.jpg" alt="Бароти Абдураҳмон" class="w-full h-full object-cover grayscale group-hover:grayscale-0 smooth-move">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 smooth-move p-4 flex items-end">
-                            <p class="text-xs text-gold uppercase tracking-widest font-bold data-lang" data-tg="Портрети расмии Бароти Абдураҳмон" data-ru="Официальный портрет Бароти Абдурахмона">Портрети расмии Бароти Абдураҳмон</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Placeholder 1 -->
-                    <div class="relative overflow-hidden rounded-sm border border-gray-800/80 bg-gray-800/20 group aspect-[3/4] shadow-lg smooth-move hover:scale-[1.03] hover:border-gold cursor-pointer flex items-center justify-center">
-                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=600&auto=format&fit=crop" alt="Эҷодиёт" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 smooth-move">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 flex items-end">
-                            <p class="text-xs text-gray-300 group-hover:text-gold uppercase tracking-widest font-bold data-lang" data-tg="Ҷараёни эҷоди асарҳо" data-ru="Процесс написания книг">Ҷараёни эҷоди асарҳо</p>
-                        </div>
-                    </div>
+            </section>
 
-                    <!-- Placeholder 2 -->
-                    <div class="relative overflow-hidden rounded-sm border border-gray-800/80 bg-gray-800/20 group aspect-[3/4] shadow-lg smooth-move hover:scale-[1.03] hover:border-gold cursor-pointer flex items-center justify-center">
-                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=600&auto=format&fit=crop" alt="Китобҳо" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 smooth-move">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 flex items-end">
-                            <p class="text-xs text-gray-300 group-hover:text-gold uppercase tracking-widest font-bold data-lang" data-tg="Нашри китобҳои нав" data-ru="Публикация новых изданий">Нашри китобҳои нав</p>
-                        </div>
-                    </div>
+            <section id="press-section" class="space-y-5 pt-12 border-t border-gray-900/60">
+                <h3 class="text-center text-sm md:text-base tracking-widest text-gray-300 uppercase"><span class="data-lang " data-tg="Матбуот ва мусоҳибаҳо" data-ru="Пресса и интервью">Матбуот ва мусоҳибаҳо</span></h3>
+                <div class="bg-[#0d1628]/60 border border-gray-800/80 rounded-sm px-6 py-6 max-w-3xl mx-auto">
+                    <p class="text-sm text-gray-300"><span class="data-lang " data-tg="Мақолаҳо, суҳбатҳо ва мавод дар бораи нависанда ва осори ӯ." data-ru="Статьи, беседы и публикации о писателе и его произведениях.">Мақолаҳо, суҳбатҳо ва мавод дар бораи нависанда ва осори ӯ.</span></p>
+                    <p class="text-sm mt-2 text-gray-400"><span class="data-lang " data-tg="Мавод ҳанӯз нашр нашудааст." data-ru="Публикаций пока нет.">Мавод ҳанӯз нашр нашудааст.</span></p>
                 </div>
-            </div>
+            </section>
+            
+            <section id="photos-section" class="space-y-8 pt-12 border-t border-gray-900/60">
+                <div class="text-center">
+                    <h3 class="text-sm md:text-base tracking-widest text-gray-300 uppercase"><span class="data-lang " data-tg="Аксҳо" data-ru="Фотогалерея">Аксҳо</span></h3>
+                    <p class="text-xs text-gray-400 mt-1"><span class="data-lang " data-tg="Лаҳзаҳое аз зиндагӣ ва фаъолияти нависанда" data-ru="Моменты из жизни и работы писателя">Лаҳзаҳое аз зиндагӣ ва фаъолияти нависанда</span></p>
+                </div>
+                <!-- Place the actual photographs next to index.html or in photos/. Each card lists its filename below. -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <button type="button" class="photo-card rounded-sm smooth-move" disabled data-photo-sources='["photos/portrait.jpg","БАРОТАЛИ АБДУРАХМОН 1.jpg","barotali_1.jpg"]'>
+                        <span class="data-lang text-xs uppercase tracking-widest font-bold" data-tg="Портрети нависанда" data-ru="Портрет писателя">Портрети нависанда</span>
+                        <span class="data-lang text-xs mt-1 text-gray-300 photo-fallback" data-tg="Акс ҳанӯз илова нашудааст" data-ru="Фото пока не добавлено">Акс ҳанӯз илова нашудааст</span>
+                    </button>
+                    <button type="button" class="photo-card rounded-sm smooth-move" disabled data-photo-sources='["photos/archive.jpg"]'>
+                        <span class="data-lang text-xs uppercase tracking-widest font-bold" data-tg="Аз бойгонӣ" data-ru="Архив">Аз бойгонӣ</span>
+                        <span class="data-lang text-xs mt-1 text-gray-300 photo-fallback" data-tg="Акс ҳанӯз илова нашудааст" data-ru="Фото пока не добавлено">Акс ҳанӯз илова нашудааст</span>
+                    </button>
+                    <button type="button" class="photo-card rounded-sm smooth-move" disabled data-photo-sources='["photos/events.jpg"]'>
+                        <span class="data-lang text-xs uppercase tracking-widest font-bold" data-tg="Вохӯриҳо ва чорабиниҳо" data-ru="Встречи и события">Вохӯриҳо ва чорабиниҳо</span>
+                        <span class="data-lang text-xs mt-1 text-gray-300 photo-fallback" data-tg="Акс ҳанӯз илова нашудааст" data-ru="Фото пока не добавлено">Акс ҳанӯз илова нашудааст</span>
+                    </button>
+                </div>
+            </section>
 
             <!-- БАХШИ НАВОРҲО (VIDEOS SECTION) -->
             <div id="videos-section" class="space-y-8 pt-12 border-t border-gray-900/60">
@@ -428,7 +444,7 @@
 
             <!-- Тугмаи поёни бахшҳо -->
             <div class="text-center pt-8">
-                <a href="#" class="inline-block bg-gold text-white text-xs uppercase tracking-widest font-semibold px-8 py-3.5 rounded-sm shadow-md smooth-move hover:scale-105 data-lang" data-tg="Дидани ҳамаи китобҳо &gt;" data-ru="Посмотреть все книги &gt;">
+                <a href="#books-grid-section" class="inline-block bg-gold text-white text-xs uppercase tracking-widest font-semibold px-8 py-3.5 rounded-sm shadow-md smooth-move hover:scale-105 data-lang" data-tg="Дидани ҳамаи китобҳо &gt;" data-ru="Посмотреть все книги &gt;">
                     Дидани ҳамаи китобҳо &gt;
                 </a>
             </div>
@@ -540,8 +556,87 @@
         </div>
     </footer>
 
+    <dialog id="photo-viewer" aria-labelledby="photo-viewer-caption">
+        <form method="dialog" class="text-right mb-3">
+            <button type="submit" class="px-3 py-2 hover:text-gold"><span class="data-lang " data-tg="Пӯшидан" data-ru="Закрыть">Пӯшидан</span> <span aria-hidden="true">×</span></button>
+        </form>
+        <img alt="">
+        <p id="photo-viewer-caption" class="mt-3 text-center"></p>
+    </dialog>
     <script>
+        const menuToggle = document.getElementById('site-menu-toggle');
+        const siteMenu = document.getElementById('site-menu');
+        function setMenu(open) {
+            siteMenu.hidden = !open;
+            menuToggle.setAttribute('aria-expanded', String(open));
+        }
+        menuToggle.addEventListener('click', () => setMenu(siteMenu.hidden));
+        siteMenu.addEventListener('click', event => {
+            if (event.target.closest('a')) setMenu(false);
+        });
+        document.addEventListener('click', event => {
+            if (!menuToggle.contains(event.target) && !siteMenu.contains(event.target)) setMenu(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !siteMenu.hidden) {
+                setMenu(false);
+                menuToggle.focus();
+            }
+        });
+        document.querySelectorAll('[data-optional-image]').forEach(pic => {
+            const paths = JSON.parse(pic.dataset.optionalImage);
+            pic.addEventListener('load', () => {
+                pic.hidden = false;
+                pic.previousElementSibling.hidden = true;
+            });
+            pic.addEventListener('error', () => {
+                if (paths.length) pic.src = paths.shift();
+            });
+            pic.src = paths.shift();
+        });
+        const photoViewer = document.getElementById('photo-viewer');
+        const photoLarge = photoViewer.querySelector('img');
+        const photoCaption = document.getElementById('photo-viewer-caption');
+        let activePhoto = null;
+        function updatePhotoCaptions() {
+            document.querySelectorAll('.photo-card').forEach(card => {
+                const pic = card.querySelector('img');
+                const caption = card.querySelector('.data-lang').textContent;
+                if (pic) pic.alt = caption;
+                if (card === activePhoto) {
+                    photoLarge.alt = caption;
+                    photoCaption.textContent = caption;
+                }
+            });
+        }
+        document.querySelectorAll('.photo-card').forEach(card => {
+            const paths = JSON.parse(card.dataset.photoSources);
+            const pic = document.createElement('img');
+            pic.decoding = 'async';
+            pic.alt = card.querySelector('.data-lang').textContent;
+            pic.addEventListener('load', () => {
+                card.prepend(pic);
+                card.disabled = false;
+                card.querySelector('.photo-fallback').hidden = true;
+            });
+            pic.addEventListener('error', () => {
+                if (paths.length) pic.src = paths.shift();
+            });
+            pic.src = paths.shift();
+            card.addEventListener('click', () => {
+                activePhoto = card;
+                photoLarge.src = pic.currentSrc || pic.src;
+                updatePhotoCaptions();
+                photoViewer.showModal();
+            });
+        });
+        photoViewer.addEventListener('close', () => {
+            if (activePhoto) activePhoto.focus();
+            activePhoto = null;
+            photoLarge.removeAttribute('src');
+        });
         function setLanguage(lang) {
+            document.documentElement.lang = lang;
             // Пайдо кардани ҳамаи унсурҳо барои ивази забон
             const elements = document.querySelectorAll('.data-lang');
             elements.forEach(el => {
@@ -552,6 +647,7 @@
                 }
             });
 
+            updatePhotoCaptions();
             // Танзими услуби тугмачаҳои интихоб
             const btnTg = document.getElementById('btn-tg');
             const btnRu = document.getElementById('btn-ru');
