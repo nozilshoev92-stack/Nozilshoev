@@ -90,6 +90,30 @@
         #photo-viewer::backdrop { background:rgba(0,0,0,.83); }
         #photo-viewer img { display:block; margin:0 auto; max-width:100%; max-height:72vh; object-fit:contain; }
     </style>
+<style>
+/* Book editions: preserve the website's navy and gold palette. */
+.editions-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:start}
+.edition{min-width:0;background:#0d1628;border:1px solid #293651;border-radius:4px;overflow:hidden;color:#e5e7eb}
+.edition-cover{display:block;background:#0b111e;padding:.6rem}
+.edition-cover img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.edition-copy{padding:1rem}
+.edition-copy h4{color:#ffc222;font-weight:700;font-size:1.12rem;line-height:1.35;margin:0 0 .45rem}
+.edition-copy p{font-size:.875rem;line-height:1.6;margin:.5rem 0;color:#e2e8f0}
+.edition-copy p.edition-meta{font-size:.78rem;color:#cbd5e1}
+.edition-copy details{border-top:1px solid #293651;margin-top:.85rem;padding-top:.7rem}
+.edition-copy summary{cursor:pointer;color:#ffc222;font-size:.85rem}
+.edition-pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+.edition-pages a{font-size:.72rem;display:block;color:#e2e8f0;overflow-wrap:anywhere}
+.edition-pages img{display:block;width:100%;object-fit:contain;aspect-ratio:3/4;background:#0b111e;margin-bottom:.3rem}
+.edition-open:hover img{outline:2px solid #c49a45;outline-offset:-2px}
+.edition a:focus-visible,.edition summary:focus-visible{outline:2px solid #ffc222;outline-offset:-2px}
+.edition-source{color:#ffc222;text-decoration:underline}
+.edition-sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.editions-film{max-width:42rem;margin-inline:auto}
+.editions-film .edition{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+@media(max-width:720px){.editions-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.editions-list,.editions-film .edition{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body class="antialiased scroll-smooth">
 
@@ -275,6 +299,12 @@
             <!-- Китобҳо (Романҳо) -->
             <div class="space-y-8">
                 <h3 class="text-center text-sm md:text-base tracking-widest text-gray-300 uppercase data-lang" data-tg="Романҳои Таърихӣ" data-ru="Исторические Романы">Романҳои Таърихӣ</h3>
+<div class="editions-list">
+<article class="edition" id="last-samanid"><a class="edition-cover edition-open" href="photos/books/last-samanid-cover.webp" target="_blank" rel="noopener"><img src="photos/books/last-samanid-cover.webp" alt="" loading="lazy" decoding="async"><span class="edition-sr"><span class="data-lang " data-tg="Муқоваи «Вопасин подшоҳи Сомонӣ»" data-ru="Обложка «Последний государь Саманидов»">Муқоваи «Вопасин подшоҳи Сомонӣ»</span></span></a><div class="edition-copy"><h4 class="data-lang " data-tg="Вопасин подшоҳи Сомонӣ" data-ru="Последний государь Саманидов">Вопасин подшоҳи Сомонӣ</h4><p class="data-lang edition-meta" data-tg="Душанбе, «Адиб», 2025 · 288 саҳ." data-ru="Душанбе, «Адиб», 2025 · 288 стр.">Душанбе, «Адиб», 2025 · 288 саҳ.</p><p class="data-lang " data-tg="Пас аз суқути давлати Сомониён Абуиброҳими Мунтасир барои бозпас гирифтани тахт мубориза мебарад. Пирӯзиҳои ӯ умеди эҳёи давлатро зинда мекунанд, аммо хиёнати наздикон сарнавишти охирин подшоҳи сулоларо дигар месозад." data-ru="После падения государства Саманидов Абу Ибрахим Мунтасир пытается вернуть престол. Его победы дают надежду на возрождение государства, но предательство близких меняет судьбу последнего правителя династии.">Пас аз суқути давлати Сомониён Абуиброҳими Мунтасир барои бозпас гирифтани тахт мубориза мебарад. Пирӯзиҳои ӯ умеди эҳёи давлатро зинда мекунанд, аммо хиёнати наздикон сарнавишти охирин подшоҳи сулоларо дигар месозад.</p><details><summary><span class="data-lang " data-tg="Саҳифаҳои китоб" data-ru="Страницы издания">Саҳифаҳои китоб</span></summary><div class="edition-pages"><a class="edition-open" href="photos/books/last-samanid-back.webp" target="_blank" rel="noopener"><img src="photos/books/last-samanid-back.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Пушти муқова" data-ru="Задняя обложка">Пушти муқова</span></a><a class="edition-open" href="photos/books/last-samanid-annotation.webp" target="_blank" rel="noopener"><img src="photos/books/last-samanid-annotation.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Саҳифаи аннотатсия" data-ru="Страница с аннотацией">Саҳифаи аннотатсия</span></a></div></details></div></article>
+<article class="edition" id="bahrom-chubina"><a class="edition-cover edition-open" href="photos/books/bahrom-chubina-cover.webp" target="_blank" rel="noopener"><img src="photos/books/bahrom-chubina-cover.webp" alt="" loading="lazy" decoding="async"><span class="edition-sr"><span class="data-lang " data-tg="Муқоваи «Баҳроми Чӯбина»" data-ru="Обложка «Бахрам Чубина»">Муқоваи «Баҳроми Чӯбина»</span></span></a><div class="edition-copy"><h4 class="data-lang " data-tg="Баҳроми Чӯбина" data-ru="Бахрам Чубина">Баҳроми Чӯбина</h4><p class="data-lang edition-meta" data-tg="Душанбе, «Адиб», 2026 · 296 саҳ." data-ru="Душанбе, «Адиб», 2026 · 296 стр.">Душанбе, «Адиб», 2026 · 296 саҳ.</p><p class="data-lang " data-tg="Роман сарнавишти Баҳроми Чӯбина ва хонадони ӯро дар пасманзари кашмакашҳои давраи Сосониён тасвир мекунад. Дар қисса писарони ӯ Меҳрон, Нушрод ва Шопур, хоҳараш Гурдия, инчунин Ҳурмузд ва Хусрави Парвиз ҷой доранд." data-ru="Роман о судьбе Бахрама Чубины и его семьи на фоне борьбы за власть в эпоху Сасанидов. В повествовании появляются его сыновья Мехрон, Нушрод и Шопур, сестра Гурдия, а также Хормузд и Хосров Парвиз.">Роман сарнавишти Баҳроми Чӯбина ва хонадони ӯро дар пасманзари кашмакашҳои давраи Сосониён тасвир мекунад. Дар қисса писарони ӯ Меҳрон, Нушрод ва Шопур, хоҳараш Гурдия, инчунин Ҳурмузд ва Хусрави Парвиз ҷой доранд.</p><details><summary><span class="data-lang " data-tg="Саҳифаҳои китоб" data-ru="Страницы издания">Саҳифаҳои китоб</span></summary><div class="edition-pages"><a class="edition-open" href="photos/books/bahrom-chubina-back.webp" target="_blank" rel="noopener"><img src="photos/books/bahrom-chubina-back.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Пушти муқова" data-ru="Задняя обложка">Пушти муқова</span></a><a class="edition-open" href="photos/books/bahrom-chubina-annotation.webp" target="_blank" rel="noopener"><img src="photos/books/bahrom-chubina-annotation.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Саҳифаи аннотатсия" data-ru="Страница с аннотацией">Саҳифаи аннотатсия</span></a></div></details></div></article>
+<article class="edition" id="roman-standards"><a class="edition-cover edition-open" href="photos/books/roman-standards-cover.webp" target="_blank" rel="noopener"><img src="photos/books/roman-standards-cover.webp" alt="" loading="lazy" decoding="async"><span class="edition-sr"><span class="data-lang " data-tg="Муқоваи «Парчамҳои фитодаи Рум»" data-ru="Обложка «Павшие знамёна Рима»">Муқоваи «Парчамҳои фитодаи Рум»</span></span></a><div class="edition-copy"><h4 class="data-lang " data-tg="Парчамҳои фитодаи Рум" data-ru="Павшие знамёна Рима">Парчамҳои фитодаи Рум</h4><p class="data-lang " data-tg="Романи таърихии Бароти Абдураҳмон. Дар муқова ду фармонраво, дирафши гавҳарнишон ва парчамҳои Рум тасвир шудаанд." data-ru="Исторический роман Бароти Абдурахмона. На обложке изображены два правителя, украшенный драгоценными камнями стяг и римские знамёна.">Романи таърихии Бароти Абдураҳмон. Дар муқова ду фармонраво, дирафши гавҳарнишон ва парчамҳои Рум тасвир шудаанд.</p><p><a class="edition-source" href="https://dialog.tj/tj/new88141/" target="_blank" rel="noopener"><span class="data-lang " data-tg="Мусоҳиба бо муаллиф" data-ru="Интервью с автором">Мусоҳиба бо муаллиф</span></a></p><details><summary><span class="data-lang " data-tg="Саҳифаҳои китоб" data-ru="Страницы издания">Саҳифаҳои китоб</span></summary><div class="edition-pages"><a class="edition-open" href="photos/books/roman-standards-back.webp" target="_blank" rel="noopener"><img src="photos/books/roman-standards-back.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Пушти муқова" data-ru="Задняя обложка">Пушти муқова</span></a></div></details></div></article>
+</div>
+
                 
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
                     
@@ -308,6 +338,10 @@
             <!-- Кино ва маҷмӯаҳо -->
             <div class="space-y-8">
                 <h3 class="text-center text-sm md:text-base tracking-widest text-gray-300 uppercase data-lang" data-tg="Кино ва Маҷмӯаҳо" data-ru="Кино и Сборники">Кино ва Маҷмӯаҳо</h3>
+<div class="editions-film">
+<article class="edition" id="film-novels"><a class="edition-cover edition-open" href="photos/books/film-novels-cover.webp" target="_blank" rel="noopener"><img src="photos/books/film-novels-cover.webp" alt="" loading="lazy" decoding="async"><span class="edition-sr"><span class="data-lang " data-tg="Муқоваи «Кинороманҳо»" data-ru="Обложка «Кинороманы»">Муқоваи «Кинороманҳо»</span></span></a><div class="edition-copy"><h4 class="data-lang " data-tg="Кинороманҳо" data-ru="Кинороманы">Кинороманҳо</h4><p class="data-lang " data-tg="Маҷмӯае аз чор асар: «Куруш ва Томирис», «Искандар ва Спитамен», «Рухшона» ва «Алвидоъ, ишқ»." data-ru="В сборник вошли четыре произведения: «Кир и Томирис», «Александр и Спитамен», «Рухшона» и «Прощай, любовь».">Маҷмӯае аз чор асар: «Куруш ва Томирис», «Искандар ва Спитамен», «Рухшона» ва «Алвидоъ, ишқ».</p><details><summary><span class="data-lang " data-tg="Саҳифаҳои китоб" data-ru="Страницы издания">Саҳифаҳои китоб</span></summary><div class="edition-pages"><a class="edition-open" href="photos/books/film-novels-back.webp" target="_blank" rel="noopener"><img src="photos/books/film-novels-back.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Пушти муқова" data-ru="Задняя обложка">Пушти муқова</span></a><a class="edition-open" href="photos/books/film-novels-imprint.webp" target="_blank" rel="noopener"><img src="photos/books/film-novels-imprint.webp" alt="" loading="lazy" decoding="async"><span class="data-lang " data-tg="Маълумоти нашр" data-ru="Выходные сведения">Маълумоти нашр</span></a></div></details></div></article>
+</div>
+
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
                     
                     <div class="flex flex-col items-center space-y-2 smooth-move hover:-translate-y-3 hover:scale-105 group cursor-pointer">
